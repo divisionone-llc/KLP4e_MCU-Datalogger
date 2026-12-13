@@ -4028,7 +4028,7 @@
 		)
 		(uuid "fc324ba2-6679-42f2-abed-acd979ceabf7")
 	)
-	(label "MISO"
+	(label "MOSI"
 		(at 167.64 138.43 180)
 		(effects
 			(font
@@ -4348,7 +4348,7 @@
 		)
 		(uuid "9ca2a8c4-c8a6-474e-926c-5fa378c5d979")
 	)
-	(label "MOSI"
+	(label "MISO"
 		(at 167.64 135.89 180)
 		(effects
 			(font

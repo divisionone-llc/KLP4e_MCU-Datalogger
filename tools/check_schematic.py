@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the 5 V LDO power stage (docs/superpowers/specs/2026-12-13-5v-ldo-design.md) and EEPROM decoupling."""
+"""Check schematic changes on feature/5v-ldo: LDO stage, EEPROM decoupling, ICSP pinout, FTDI header with DTR reset."""
 import json
 import re
 import subprocess
@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCH = ROOT / "MCU Datalogger.kicad_sch"
 BASELINE = ROOT / "docs/superpowers/plans/baseline.net"
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-CHANGED_NETS = {"/Vcc", "GND"}
+CHANGED_NETS = {"/Vcc", "GND", "/MISO", "/MOSI", "/RX", "/TX", "/RESET"}
+MOVED_PINS = {("BT1", "1")} | {(r, str(p)) for r in ("J3", "J4") for p in range(1, 7)}
 
 
 def parse_netlist(text):
@@ -50,8 +51,21 @@ def main():
     if ("BT1", "1") in nets.get("/Vcc", set()):
         fails.append("BT1+ still on /Vcc: regulator bypassed")
 
+    # ICSP: standard AVR 6-pin layout (1 MISO, 2 VCC, 3 SCK, 4 MOSI, 5 RST, 6 GND)
+    net_has("/MISO", {("J4", "1"), ("U4", "16")})
+    net_has("/MOSI", {("J4", "4"), ("U4", "15")})
+    # J3: FTDI 6-pin (GND, CTS, VCC, TXO, RXI, DTR), DTR -> C10 -> RESET, SW1 RESET -> GND
+    net_has("GND", {("J3", "1"), ("J3", "2"), ("SW1", "1")})
+    net_has("/Vcc", {("J3", "3")})
+    net_has("/RX", {("J3", "4"), ("U4", "30")})
+    net_has("/TX", {("J3", "5"), ("U4", "31")})
+    net_has("/RESET", {("C10", "2"), ("SW1", "2"), ("J4", "5"), ("U4", "29"), ("R6", "2")})
+    dtr = [n for n in nets.values() if ("J3", "6") in n]
+    if not dtr or dtr[0] != {("J3", "6"), ("C10", "1")}:
+        fails.append(f"DTR net is {dtr}, want J3.6 + C10.1 only")
+
     for ref, want in [("U5", "mcp1703a-5002"), ("D3", "ss14"), ("C6", "1uf"), ("C7", "10uf"), ("R7", "10k"),
-                      ("C8", "100nf"), ("C9", "100nf")]:
+                      ("C8", "100nf"), ("C9", "100nf"), ("C10", "100nf"), ("J3", "conn_01x06_pin")]:
         if norm_value(values.get(ref, "")) != want:
             fails.append(f"{ref} value {values.get(ref)!r}, want {want}")
 
@@ -66,7 +80,7 @@ def main():
         if name not in CHANGED_NETS and frozenset(nodes) not in by_nodes:
             fails.append(f"existing net {name} changed")
     for name in CHANGED_NETS:
-        lost = base_nets[name] - {("BT1", "1")} - nets.get(name, set())
+        lost = base_nets[name] - MOVED_PINS - nets.get(name, set())
         if lost:
             fails.append(f"net {name} lost {sorted(lost)}")
 
