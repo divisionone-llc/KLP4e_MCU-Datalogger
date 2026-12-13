@@ -1,4 +1,5 @@
 .DS_Store
+temp-freerouting.dsn
 *.lck
 fp-info-cache
 *.kicad_prl
