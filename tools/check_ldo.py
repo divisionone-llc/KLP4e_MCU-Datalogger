@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the 5 V LDO power stage against docs/superpowers/specs/2026-12-13-5v-ldo-design.md."""
+"""Check the 5 V LDO power stage (docs/superpowers/specs/2026-12-13-5v-ldo-design.md) and EEPROM decoupling."""
 import json
 import re
 import subprocess
@@ -45,13 +45,14 @@ def main():
 
     net_has("/VBAT", {("BT1", "1"), ("D3", "2")})
     net_has("/VIN", {("D3", "1"), ("U5", "3"), ("C6", "1")})
-    net_has("/Vcc", {("U5", "2"), ("C7", "1")})
-    net_has("GND", {("U5", "1"), ("C6", "2"), ("C7", "2"), ("BT1", "2")})
+    net_has("/Vcc", {("U5", "2"), ("C7", "1"), ("C8", "1"), ("C9", "1")})
+    net_has("GND", {("U5", "1"), ("C6", "2"), ("C7", "2"), ("BT1", "2"), ("C8", "2"), ("C9", "2")})
     if ("BT1", "1") in nets.get("/Vcc", set()):
         fails.append("BT1+ still on /Vcc: regulator bypassed")
 
-    for ref, want in [("U5", "mcp1703"), ("D3", "ss14"), ("C6", "1uf"), ("C7", "1uf"), ("R7", "10k")]:
-        if want not in norm_value(values.get(ref, "")):
+    for ref, want in [("U5", "mcp1703a-5002"), ("D3", "ss14"), ("C6", "1uf"), ("C7", "10uf"), ("R7", "10k"),
+                      ("C8", "100nf"), ("C9", "100nf")]:
+        if norm_value(values.get(ref, "")) != want:
             fails.append(f"{ref} value {values.get(ref)!r}, want {want}")
 
     for sheet in erc["sheets"]:
