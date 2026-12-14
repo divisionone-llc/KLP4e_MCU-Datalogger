@@ -421,7 +421,7 @@
 		(descr "Through hole straight pin header, 2x03, 2.54mm pitch, double rows")
 		(tags "Through hole pin header THT 2x03 2.54mm double row")
 		(property "Reference" "J4"
-			(at 2.45 -2.47 0)
+			(at -2.3009 -1.4893 0)
 			(layer "F.SilkS")
 			(uuid "d0826932-5afb-4d34-9c78-c40108b50824")
 			(effects
@@ -1110,7 +1110,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C5"
-			(at 1.0502 1.8577 0)
+			(at 2.274 -0.0739 0)
 			(layer "F.SilkS")
 			(uuid "28b5474c-3355-4d82-95d5-6e1bb4e4a825")
 			(effects
@@ -3926,7 +3926,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C7"
-			(at 0 -1.68 0)
+			(at 0.0251 -1.5074 0)
 			(layer "F.SilkS")
 			(uuid "c5f12981-757a-4471-8be9-78acc71c2fdb")
 			(effects
@@ -9485,54 +9485,6 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "GND"
-		(at 161.94 79.34)
-		(layer "B.SilkS")
-		(uuid "9b8ab97c-838d-4ddb-bb40-f9172fbe5c76")
-		(effects
-			(font
-				(size 0.8 0.7)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "Vcc"
-		(at 161.94 81.88)
-		(layer "B.SilkS")
-		(uuid "f267ce5b-bf12-4977-8337-74bc4dc6ae4b")
-		(effects
-			(font
-				(size 0.8 0.7)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "SDA"
-		(at 161.94 84.42)
-		(layer "B.SilkS")
-		(uuid "fda3177a-9a14-47fb-b92e-b1ee1f8fb700")
-		(effects
-			(font
-				(size 0.8 0.7)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "SCL"
-		(at 161.94 86.96)
-		(layer "B.SilkS")
-		(uuid "35488ae6-2474-4305-af64-3a88d6520094")
-		(effects
-			(font
-				(size 0.8 0.7)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
 	(gr_text "GPIO"
 		(at 123.698 92.837 90)
 		(layer "F.SilkS")
@@ -9567,6 +9519,54 @@
 				(thickness 0.15)
 			)
 			(justify left bottom)
+		)
+	)
+	(gr_text "GND"
+		(at 161.94 79.34 0)
+		(layer "B.SilkS")
+		(uuid "9b8ab97c-838d-4ddb-bb40-f9172fbe5c76")
+		(effects
+			(font
+				(size 0.8 0.7)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "Vcc"
+		(at 161.94 81.88 0)
+		(layer "B.SilkS")
+		(uuid "f267ce5b-bf12-4977-8337-74bc4dc6ae4b")
+		(effects
+			(font
+				(size 0.8 0.7)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SDA"
+		(at 161.94 84.42 0)
+		(layer "B.SilkS")
+		(uuid "fda3177a-9a14-47fb-b92e-b1ee1f8fb700")
+		(effects
+			(font
+				(size 0.8 0.7)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SCL"
+		(at 161.94 86.96 0)
+		(layer "B.SilkS")
+		(uuid "35488ae6-2474-4305-af64-3a88d6520094")
+		(effects
+			(font
+				(size 0.8 0.7)
+				(thickness 0.15)
+			)
+			(justify mirror)
 		)
 	)
 	(gr_text "MI"
@@ -9605,6 +9605,18 @@
 			(justify right bottom mirror)
 		)
 	)
+	(gr_text "MO"
+		(at 157.2166 73.6878 -0)
+		(layer "B.SilkS")
+		(uuid "6895777b-7307-41c0-bbfd-2e55ae684f35")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify right bottom mirror)
+		)
+	)
 	(gr_text "GN"
 		(at 157.3166 75.3878 -0)
 		(layer "B.SilkS")
@@ -9621,18 +9633,6 @@
 		(at 157.5166 72.0878 -0)
 		(layer "B.SilkS")
 		(uuid "23fc8ad8-21e1-46e5-b583-8173bfe403a2")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-			(justify right bottom mirror)
-		)
-	)
-	(gr_text "MO"
-		(at 157.2166 73.6878 -0)
-		(layer "B.SilkS")
-		(uuid "6895777b-7307-41c0-bbfd-2e55ae684f35")
 		(effects
 			(font
 				(size 0.8 0.8)
