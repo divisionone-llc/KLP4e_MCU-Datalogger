@@ -1,0 +1,161 @@
+# MCU Datalogger: ATmega328P (U4), 2x 24LC1025 (U2/U3), DS1337 RTC (U1), MCP1703 LDO (U5).
+# All SMD on top (reflow plate). Headers stay on the edge they are on now; position along it is free.
+
+# --- headers on their edges (Udo) ---
+[[rule]]
+kind = "edge"
+ref = "BT1"
+edge = "left"
+max_inset = 1.2
+
+[[rule]]
+kind = "edge"
+ref = "J1"
+edge = "right"
+max_inset = 1.2
+
+[[rule]]
+kind = "edge"
+ref = "J2"
+edge = "bottom"
+max_inset = 1.2
+
+[[rule]]
+kind = "edge"
+ref = "J3"
+edge = "bottom"
+max_inset = 1.2
+
+[[rule]]
+kind = "edge"
+ref = "J4"
+edge = "top"
+max_inset = 1.2
+
+# SW1 (reset) is free: anywhere on top of a bare board is reachable (Udo: position not critical).
+
+# --- decoupling: cap pad on the same net to the IC pin; QFP pad 1.3 mm inside its courtyard + 1 mm gap + cap needs >3 mm ---
+[[rule]]
+kind = "near"
+ref = "C1"
+to = "U1"
+pad = "8"
+max_mm = 4.0
+derived = true
+
+[[rule]]
+kind = "near"
+ref = "C5"
+to = "U4"
+pad = "4"
+max_mm = 4.0
+derived = true
+
+[[rule]]
+kind = "near"
+ref = "C4"
+to = "U4"
+pad = "20"
+max_mm = 4.0
+derived = true
+
+[[rule]]
+kind = "near"
+ref = "C8"
+to = "U2"
+pad = "8"
+max_mm = 4.0
+derived = true
+
+[[rule]]
+kind = "near"
+ref = "C9"
+to = "U3"
+pad = "8"
+max_mm = 4.0
+derived = true
+
+[[rule]]  # second VCC pin
+kind = "near"
+ref = "C11"
+to = "U4"
+pad = "6"
+max_mm = 4.0
+derived = true
+
+[[rule]]  # AVCC
+kind = "near"
+ref = "C12"
+to = "U4"
+pad = "18"
+max_mm = 4.0
+derived = true
+
+[[rule]]  # LDO input cap
+kind = "near"
+ref = "C6"
+to = "U5"
+pad = "3"
+max_mm = 4.0
+derived = true
+
+[[rule]]  # LDO output cap
+kind = "near"
+ref = "C7"
+to = "U5"
+pad = "2"
+max_mm = 4.0
+derived = true
+
+# --- crystals ---
+[[rule]]  # 16 MHz at XTAL1/XTAL2; under U4 its hand-solder footprint can't get closer than ~8 mm
+kind = "near"
+ref = "Y2"
+to = "U4"
+pad = "7"
+max_mm = 9.0
+derived = true
+
+[[rule]]
+kind = "near"
+ref = "C2"
+to = "Y2"
+pad = "2"
+max_mm = 4.0
+derived = true
+
+[[rule]]
+kind = "near"
+ref = "C3"
+to = "Y2"
+pad = "1"
+max_mm = 4.0
+derived = true
+
+[[rule]]  # 32.768 kHz at the RTC
+kind = "near"
+ref = "Y1"
+to = "U1"
+pad = "1"
+max_mm = 5.0
+derived = true
+
+[[rule]]  # auto-reset cap between FTDI DTR and RESET
+kind = "near"
+ref = "C10"
+to = "J3"
+pad = "6"
+max_mm = 8.0
+hard = false
+derived = true
+
+# --- hand assembly: same orientation for polarity and pin 1 (soft) ---
+[[rule]]
+kind = "orient"
+refs = ["D1", "D2"]
+rot = 0.0
+
+[[rule]]
+kind = "orient"
+refs = ["U1", "U2", "U3", "U4"]
+rot = 0.0
