@@ -1,4 +1,5 @@
 (fp_lib_table
   (version 7)
   (lib (name "Footprints")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Footprints")(options "")(descr ""))
+  (lib (name "DivisionOneLabs")(type "KiCad")(uri "${KIPRJMOD}/Libraries/DivisionOneLabs.pretty")(options "")(descr "Division One Labs logos"))
 )
